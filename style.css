@@ -26,6 +26,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -252,6 +256,7 @@ button {
   grid-template-columns: 1.38fr 1fr;
   gap: 28px;
   margin-top: 36px;
+  align-items: start;
 }
 
 .panel {

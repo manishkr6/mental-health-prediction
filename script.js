@@ -1,7 +1,7 @@
 (() => {
   "use strict";
 
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "https://mental-health-prediction-map3.onrender.com";
 
   const form = document.getElementById("predict-form");
   const submitBtn = document.getElementById("submit-btn");
@@ -310,6 +310,12 @@
 
     setSubmitting(true);
     showState("loading");
+    
+    // Scroll to the result panel
+    const resultElement = document.getElementById("result-inner");
+    if (resultElement) {
+      resultElement.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     try {
       const res = await fetch(`${API_BASE}/predict`, {
