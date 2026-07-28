@@ -4,6 +4,12 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from typing import Literal
 from fastapi.middleware.cors import CORSMiddleware
+import sklearn.compose._column_transformer as _column_transformer
+
+if not hasattr(_column_transformer, '_RemainderColsList'):
+    class _RemainderColsList(list):
+        pass
+    _column_transformer._RemainderColsList = _RemainderColsList
 
 model = joblib.load('Mental_Health_Model.pkl')
 top_countries = ['Other','India','USA','Canada','Australia','UK','Germany','Mexico','Turkey','France']
