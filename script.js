@@ -310,7 +310,7 @@
 
     setSubmitting(true);
     showState("loading");
-    
+
     // Scroll to the result panel
     const resultElement = document.getElementById("result-inner");
     if (resultElement) {
